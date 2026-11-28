@@ -1,0 +1,6 @@
+# Watchtower runtime output + local config (never committed)
+out/
+topics.json
+STOP
+.env
+node_modules/

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Trap Feed 3 — broken data</title>
+<item><title>Unclosed item
+<link>https://trap.example.com/3</link>
+<description>This item never closes its tags and the feed ends mid-sentence
