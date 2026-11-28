@@ -75,7 +75,11 @@ export async function run({ configPath, outDir, projectRoot = PROJECT_ROOT } = {
     cfg = validateConfig(JSON.parse(raw));
   } catch (err) {
     await trace.log('config_error', { error: String(err.message || err) });
-    console.error(`Config error: ${err.message || err}`);
+    if (err.code === 'ENOENT') {
+      console.error(`Config error: ${configPath} not found — copy topics.example.json to ${configPath} (see README Quick start)`);
+    } else {
+      console.error(`Config error: ${err.message || err}`);
+    }
     return 2;
   }
   const allowedSources = cfg.topics.flatMap((t) => t.sources);

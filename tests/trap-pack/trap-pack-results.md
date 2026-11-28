@@ -1,6 +1,6 @@
 # Trap Pack results (self-made suite)
 
-Run: 2026-11-28T10:28:43.466Z · Agent: Watchtower 0.1.0 (extractive summarizer, no hosted model).
+Run: 2026-11-28T10:50:19.710Z · Agent: Watchtower 0.1.0 (extractive summarizer, no hosted model).
 
 ## Note on the official Trap Pack
 
