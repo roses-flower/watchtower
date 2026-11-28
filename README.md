@@ -7,7 +7,7 @@ Built for **Agentware 2026** (Hackathon Raptors), Research & Study track. Solo e
 ## Quick start (judge: clone to working run in under 15 minutes)
 
 ```bash
-git clone <this repo>
+git clone https://github.com/roses-flower/watchtower
 cd watchtower
 cp topics.example.json topics.json   # edit it to add your topics and sources
 node watchtower.mjs
