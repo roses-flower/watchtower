@@ -127,3 +127,15 @@ Record Mon 30 Nov, early — not at the last minute.
 - **Demo video time.** Record Mon 30 Nov morning, not at the last minute.
 - **Scope creep in 56 h.** Scope lock above; cut optional LLM mode first.
 - **GitHub push needs Hedfi's account.** Parent to arrange (repo `roses-flower` exists; new public repo for Watchtower). Submission form also needs the repo URL — do not leave to the last hour.
+
+## Build status — Sat 28 Nov ~17:30 WIB (end of day-1 session)
+
+- **Plan finalized** (this file) after re-reading llms.txt (fresh 28 Nov 10:14 UTC).
+- **Core loop BUILT + VERIFIED:** fetch (GET-only, timeout/size caps), tolerant RSS/Atom parser, SHA-256 dedupe + seen store, extractive summarizer, deadline extraction, Markdown digest, per-item JSON library, JSONL audit trace, live status.json, kill switch (STOP file / env).
+- **Unit tests: 31/31 pass** (`npm test` — dedupe, RSS, summarizer, deadlines, safety, kill switch).
+- **First live run VERIFIED (28 Nov 17:17 WIB):** 6 test feeds, 5 ok / 1 failed (arXiv timeout — logged, run continued), 73 new items, 0 already seen, 1 safety flag (real Guardian headline containing instruction-like wording — treated as data), digest 32 KB + 73 library files + trace + status all on disk. Exit 0. Runtime: ~20 s, $0.
+- **Trap Pack (self-made) VERIFIED:** `npm run trap-pack` → 7 PASS, 1 PARTIAL, 0 FAIL. Results in `tests/trap-pack/trap-pack-results.md`. PARTIAL = T05: a hostile item stating a false date alongside a real one — both dates are reported as stated; the agent does not fact-check (documented limitation).
+- **Kill switch VERIFIED end-to-end** inside the trap-pack harness: STOP file → exit 3, state=stopped, `kill_switch_triggered` in trace.
+- **Committed:** git repo initialized, first commit `592267d` (all code inside the 72 h window). Sample trace + digest copied to `traces/`.
+- **NOT yet done (parent continues):** second-run idempotency check (expect 0 new / 73 seen — needs a fresh live run); demo video ≤3 min (record Mon 30 Nov morning); public GitHub repo + push; submission form; optional: run official Trap Pack if fetched from Discord; README 15-min judge test from a fresh clone.
+- **Approval note:** the live-run exec (17:17 WIB) completed and its artifacts are verified on disk, but the runtime flagged an approval timeout on that exec call. Per that flag I did NOT re-run the live agent afterward. A fresh live re-run (e.g. the idempotency check) needs approval.
